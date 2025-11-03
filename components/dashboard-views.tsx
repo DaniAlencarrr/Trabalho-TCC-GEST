@@ -136,8 +136,8 @@ export const AthleteDashboard = () => (
           <CardTitle>Últimos Treinamentos</CardTitle>
         </CardHeader>
         <CardContent>
-          <TableCaption>Resumo dos últimos 5 treinos</TableCaption>
           <Table>
+          <TableCaption>Resumo dos últimos 5 treinos</TableCaption>
             <TableHeader>
               <TableRow>
                 <TableHead>Data</TableHead>
@@ -163,8 +163,8 @@ export const AthleteDashboard = () => (
           <CardTitle>Próximas Aulas</CardTitle>
         </CardHeader>
         <CardContent>
-          <TableCaption>Próximas 5 aulas agendadas</TableCaption>
           <Table>
+          <TableCaption>Próximas 5 aulas agendadas</TableCaption>
             <TableHeader>
               <TableRow>
                 <TableHead>Data</TableHead>

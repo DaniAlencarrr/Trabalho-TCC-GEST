@@ -68,7 +68,7 @@ type CoachData = {
 export default function HomePage() {
   const [athletes, setAthletes] = useState<AthleteData[]>([]);
   const [coaches, setCoaches] = useState<CoachData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {

@@ -24,7 +24,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 import { OnboardingSchemaType } from "@/schemas";
 
 // Tipo específico para o formulário que inclui todos os campos possíveis
@@ -54,7 +53,6 @@ export function OnboardingForm({
 }: React.ComponentProps<"form">) {
   const [isPending, startTransition] = useTransition();
   const [step, setStep] = useState(1);
-  const router = useRouter();
   const id = useId();
 
   const form = useForm<OnboardingFormType>({

@@ -1,16 +1,13 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 
-export async function POST(request: NextRequest) {
+export async function POST() {
   try {
     const session = await auth();
-    
+
     if (!session?.user?.id) {
-      return NextResponse.json(
-        { error: "Não autorizado" },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
 
     // Buscar dados atualizados do usuário no banco
@@ -18,8 +15,8 @@ export async function POST(request: NextRequest) {
       where: { id: session.user.id },
       select: {
         role: true,
-        onboardingCompleted: true
-      }
+        onboardingCompleted: true,
+      },
     });
 
     if (!updatedUser) {
@@ -34,11 +31,10 @@ export async function POST(request: NextRequest) {
       user: {
         id: session.user.id,
         role: updatedUser.role,
-        onboardingCompleted: updatedUser.onboardingCompleted
+        onboardingCompleted: updatedUser.onboardingCompleted,
       },
-      message: "Dados atualizados com sucesso"
+      message: "Dados atualizados com sucesso",
     });
-    
   } catch (error) {
     console.error("Erro ao atualizar sessão:", error);
     return NextResponse.json(
